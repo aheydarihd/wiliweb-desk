@@ -1,0 +1,190 @@
+body.login[class*="wwd-"] {
+    --ink: #151932;
+    --accent: #393be3;
+    --link: #414970;
+    --surface: #fff;
+    --field: #f9faff;
+    --line: #d3d8e6;
+    --cta: white;
+    font: 14px/1.65 WWDVazir, system-ui, sans-serif;
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
+    box-sizing: border-box;
+    background: #f2f4fb;
+    color: var(--ink);
+    padding: clamp(24px, 7vh, 108px) 16px 32px;
+}
+body.login.wwd-peak {
+    background: white;
+    padding-left: calc(54% + 24px);
+    padding-right: 24px;
+    padding-top: max(42px, (100vh - 596px) / 2);
+}
+.login.wwd-peak::before {
+    content: "";
+    position: fixed;
+    top: 16px;
+    bottom: 16px;
+    left: 16px;
+    width: calc(54% - 16px);
+    border-radius: 26px;
+    background: #4454de url("damavand.webp") center / cover;
+}
+body.login.wwd-paper {
+    background: radial-gradient(#d5dbe9 .8px, transparent .9px) center / 18px 18px #f6f7fc;
+}
+body.login.wwd-night {
+    --surface: #171d35;
+    --ink: #f1f3ff;
+    --link: #c9cfff;
+    --accent: #abb5ff;
+    --cta: #0b1337;
+    --field: #10152a;
+    --line: #424a6a;
+    background: radial-gradient(ellipse at 50% 0, #26366c, transparent 70%) #080e22;
+}
+body.login.wwd-vista {
+    background: #263b98 url("damavand.webp") center / cover fixed;
+    padding-right: clamp(24px, 8vw, 170px);
+}
+.login[class*="wwd-"] #login {
+    box-sizing: border-box;
+    width: min(100%, 438px);
+    background: var(--surface);
+    padding: 34px clamp(20px, 4vw, 40px) 26px;
+    border-radius: 24px;
+    box-shadow: 0 18px 65px #0f173115, 0 0 0 1px #8b90ac33;
+    margin: 0 auto;
+    overflow-wrap: anywhere;
+}
+.login.wwd-peak #login {
+    padding: 16px 0;
+    max-width: 380px;
+    box-shadow: none;
+}
+.login.wwd-vista #login, .login.wwd-vista .language-switcher { margin-right: 0; }
+.login[class*="wwd-"] #login h1 a {
+    background: url("logo.png") no-repeat center / contain;
+    width: min(100%, 207px);
+    height: 60px;
+    margin: 0 auto 24px;
+}
+.login.wwd-night #login h1 a {
+    background-color: white;
+    background-size: 88% auto;
+    border-radius: 14px;
+}
+.wwd-welcome { text-align: center; font-size: 21px; font-weight: 780; margin: 0 0 24px; }
+.login[class*="wwd-"] #login form {
+    box-shadow: none;
+    border: 0;
+    padding: 4px;
+    margin: 0 -4px;
+    color: var(--ink);
+    background: transparent;
+    overflow: visible;
+    display: flow-root;
+}
+.login[class*="wwd-"] #login label { font: 550 14px/1.8 WWDVazir, system-ui, sans-serif; }
+.login[class*="wwd-"] #login .input {
+    box-sizing: border-box;
+    min-height: 48px;
+    border-radius: 11px;
+    background: var(--field);
+    border: 1px solid var(--line);
+    box-shadow: none;
+    padding-inline: 12px;
+    color: var(--ink);
+    font-size: 17px;
+    margin: 4px 0 19px;
+}
+.login[class*="wwd-"] #login .wp-pwd .input { padding-inline-end: 46px; }
+.login[class*="wwd-"] #login .button.wp-hide-pw { top: 8px; color: var(--link); }
+.login[class*="wwd-"] #login .input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px #6263ff30;
+}
+.login[class*="wwd-"] #login .button-primary {
+    border: none;
+    border-radius: 11px;
+    background: var(--accent);
+    color: var(--cta);
+    min-height: 46px;
+    padding: 8px 18px;
+    font: 650 15px/1.5 WWDVazir, system-ui, sans-serif;
+    text-shadow: none;
+}
+.login[class*="wwd-"] #login .button-primary:hover { filter: brightness(.92); }
+.login[class*="wwd-"] #login .button-primary:disabled { opacity: .6; }
+.login[class*="wwd-"] #loginform .forgetmenot { float: none; margin-bottom: 20px; }
+.login[class*="wwd-"] #loginform #wp-submit,
+.login[class*="wwd-"] #lostpasswordform #wp-submit { float: none; width: 100%; }
+.login[class*="wwd-"] #login :is(#nav,#backtoblog,.privacy-policy-page-link) {
+    padding: 0;
+    margin: 14px auto 0;
+    text-align: center;
+}
+.login[class*="wwd-"] #login :is(#nav,#backtoblog,.privacy-policy-page-link) a { color: var(--link); }
+.login[class*="wwd-"] #login a:hover { text-decoration: underline; }
+.login[class*="wwd-"] #login :is(.notice,.message,#login_error) {
+    border-radius: 8px;
+    color: #242744;
+    background: #f5f6fb;
+}
+.login[class*="wwd-"] .language-switcher {
+    width: min(100%,438px);
+    margin: 16px auto;
+    text-align: center;
+}
+.login.wwd-vista .language-switcher { margin-right: 0; color: white; }
+.login[class*="wwd-"] #language-switcher {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    margin: 0;
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--link);
+}
+.login[class*="wwd-"] #language-switcher label { margin: 0; font-size: 13px; }
+.login[class*="wwd-"] #language-switcher select,
+.login[class*="wwd-"] #language-switcher input.button {
+    margin: 0;
+    min-height: 36px;
+    width: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: 500 13px/1.6 WWDVazir,system-ui,sans-serif;
+}
+.login[class*="wwd-"] #language-switcher select { max-width: 35vw; }
+.login[class*="wwd-"] #language-switcher input.button {
+    color: var(--accent);
+    background: var(--field);
+    padding: 4px 12px;
+}
+.login.wwd-night #login .dashicons { color: var(--link); }
+.login[class*="wwd-"] #login .input:focus-visible { outline: none; }
+.login[class*="wwd-"] #login :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 850px) {
+    body.login.wwd-peak { padding: 0 22px 18px; }
+    .login.wwd-peak::before {
+        position: static;
+        display: block;
+        width: calc(100% + 44px);
+        height: clamp(90px, 21vh, 212px);
+        margin: 0 -22px 10px;
+        border-radius: 0 0 22px 22px;
+        background-position: center 47%;
+    }
+    body.login.wwd-vista { padding: 28px 16px; }
+    .login.wwd-vista #login, .login.wwd-vista .language-switcher { margin-right: auto; }
+}
+body.login.interim-login[class*="wwd-"] { padding: 8px; background: var(--surface); }
+.login.interim-login.wwd-peak::before { display: none; }
+.login.interim-login[class*="wwd-"] #login { padding: 8px; box-shadow: none; }
+.login.interim-login[class*="wwd-"] #login h1 a { height: 42px; margin-bottom: 8px; }
+.login.interim-login .wwd-welcome { display: none; }
