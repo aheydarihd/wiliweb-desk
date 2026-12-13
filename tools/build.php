@@ -10,14 +10,18 @@ if ( ! is_dir( $dir ) && ! mkdir( $dir, 0755, true ) ) {
 }
 $main = file_get_contents( $root . '/wiliweb-agency.php' );
 preg_match( '/Version: (\d+\.\d+\.\d+)/', $main, $version );
-if ( empty( $version[1] ) || strpos( $main, "const VERSION = '" . $version[1] . "';" ) === false ) {
+if ( empty( $version[1] ) || ! preg_match( "/const VERSION\s*=\s*'([^']+)';/", $main, $code ) || $code[1] !== $version[1] ) {
     throw new RuntimeException( 'Plugin versions must match' );
 }
 $files = [
-    'LICENSE', 'wiliweb-agency.php', 'uninstall.php', 'includes/admin.php', 'includes/updates.php',
-    'assets/logo.png', 'assets/damavand.webp', 'assets/admin.css', 'assets/admin.js',
-    'assets/font.css', 'assets/login.css', 'assets/OFL.txt', 'assets/vazirmatn.woff2',
-    'assets/peak.webp', 'assets/paper.webp', 'assets/night.webp', 'assets/vista.webp',
+    'LICENSE', 'readme.txt', 'wiliweb-agency.php', 'uninstall.php', 'includes/functions.php', 'includes/class-updates.php',
+    'includes/class-plugin.php', 'includes/class-login.php', 'admin/class-admin.php',
+    'admin/views/dashboard-banner.php', 'admin/views/dashboard-widget.php', 'admin/views/support.php', 'admin/views/settings.php',
+    'assets/images/logo.png', 'assets/images/damavand.webp', 'assets/images/menu.svg',
+    'assets/css/admin.css', 'assets/css/font.css', 'assets/css/login.css', 'assets/css/motion.css',
+    'assets/js/admin.js', 'assets/js/motion.js', 'assets/fonts/OFL.txt', 'assets/fonts/vazirmatn.woff2',
+    'assets/previews/peak.webp', 'assets/previews/paper.webp', 'assets/previews/night.webp', 'assets/previews/vista.webp',
+    'assets/previews/orbit.webp', 'assets/previews/silk.webp', 'assets/previews/pond.webp', 'assets/previews/prism.webp',
 ];
 $zip = new ZipArchive();
 $path = $dir . '/wiliweb-agency.zip';

@@ -6,7 +6,7 @@ if ( PHP_SAPI !== 'cli' ) {
 }
 define( 'ABSPATH', __DIR__ );
 const PAGE = 'wiliweb-agency';
-require dirname( __DIR__ ) . '/includes/updates.php';
+require dirname( __DIR__ ) . '/includes/class-updates.php';
 
 $asset = 'https://github.com/aheydarihd/wiliweb-desk/releases/download/v2.1.0/wiliweb-agency.zip';
 $valid = [

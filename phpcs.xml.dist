@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<ruleset name="Wiliweb Desk">
+    <description>WordPress core coding conventions for all runtime PHP files.</description>
+    <file>wiliweb-agency.php</file>
+    <file>uninstall.php</file>
+    <file>admin</file>
+    <file>includes</file>
+    <arg name="extensions" value="php"/>
+    <rule ref="WordPress-Core"/>
+</ruleset>

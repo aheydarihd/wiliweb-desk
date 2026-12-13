@@ -6,7 +6,11 @@
             if (event.ctrlKey || event.metaKey || event.shiftKey) return;
             event.preventDefault();
             const image = dialog.querySelector('img');
-            if (image) image.src = trigger.href;
+            if (image) {
+                image.src = trigger.href;
+                const scene = dialog.querySelector('.wwd-scene');
+                if (scene) scene.dataset.scene = trigger.dataset.wwdPreview || '';
+            }
             dialog.showModal();
         });
     }
