@@ -18,6 +18,7 @@ $files = [
     'includes/class-plugin.php', 'includes/class-login.php', 'admin/class-admin.php',
     'admin/views/dashboard-banner.php', 'admin/views/dashboard-widget.php', 'admin/views/support.php', 'admin/views/settings.php',
     'assets/images/logo.png', 'assets/images/damavand.webp', 'assets/images/menu.svg',
+    'assets/images/banner.webp', 'assets/images/icon.svg', 'assets/css/plugin-list.css',
     'assets/css/admin.css', 'assets/css/font.css', 'assets/css/login.css', 'assets/css/motion.css',
     'assets/js/admin.js', 'assets/js/motion.js', 'assets/fonts/OFL.txt', 'assets/fonts/vazirmatn.woff2',
     'assets/previews/peak.webp', 'assets/previews/paper.webp', 'assets/previews/night.webp', 'assets/previews/vista.webp',

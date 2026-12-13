@@ -1,0 +1,9 @@
+.plugins tr[data-plugin="wiliweb-agency/wiliweb-agency.php"] .plugin-title > strong::before {
+    content: "";
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    margin-inline-end: 7px;
+    vertical-align: middle;
+    background: url("../images/icon.svg") center / contain no-repeat;
+}

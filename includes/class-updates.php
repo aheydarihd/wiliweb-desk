@@ -69,7 +69,13 @@ final class Updates {
 			return $update;
 		}
 		$release = self::release();
-		return $release ? $release : $update;
+		return $release ? self::with_artwork( $release ) : $update;
+	}
+
+	private static function with_artwork( array $release ): array {
+		$release['icons']   = array( 'svg' => asset( 'images/icon.svg' ) );
+		$release['banners'] = array( 'low' => asset( 'images/banner.webp' ) );
+		return $release;
 	}
 
 	public static function details( $result, $action, $args ) {
@@ -80,7 +86,7 @@ final class Updates {
 		if ( ! $release ) {
 			return $result;
 		}
-		return (object) ( $release + array(
+		return (object) ( self::with_artwork( $release ) + array(
 			'name'          => 'Wiliweb Desk',
 			'author'        => '<a href="https://wiliweb.com/">Wiliweb</a>',
 			'homepage'      => 'https://github.com/' . self::REPO,

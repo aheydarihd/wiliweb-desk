@@ -3,7 +3,7 @@ Tags: login, branding, dashboard, support, rtl
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,9 @@ WhatsApp links pass the prepared message to WhatsApp when opened. Reports are no
 Technical details are opt-in and available to administrators only.
 
 == Changelog ==
+
+= 2.1.1 =
+* Local panorama for the dashboard and plugin details, and a Wiliweb icon for plugin and update lists.
 
 = 2.1.0 =
 * Responsive dashboard banner, support widget and wide support desk.

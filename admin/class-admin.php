@@ -46,6 +46,10 @@ final class Admin {
 		add_action(
 			'admin_enqueue_scripts',
 			static function ( $hook ) {
+				if ( 'plugins.php' === $hook ) {
+					wp_enqueue_style( 'wwd-plugin-list', asset( 'css/plugin-list.css' ), array(), VERSION );
+					return;
+				}
 				$screen = get_current_screen();
 				if ( ! $screen || is_network_admin() || is_user_admin() ) {
 					return;
