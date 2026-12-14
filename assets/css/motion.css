@@ -60,8 +60,13 @@ body.login.wwd-prism { --surface: #fcfcff; --accent: #413ad8; }
 .wwd-motion-toggle[data-paused="true"]::before { width: 0; height: 0; border: 7px solid transparent; border-right: 0; border-left: 11px solid; transform: translateX(1px); }
 #wwd-preview .wwd-scene { position: absolute; }
 #wwd-preview .wwd-motion-toggle { bottom: 10px; left: 10px; }
-.wwd #wwd-preview form { z-index: 1; }
 @media (max-width: 850px) {
+    #wwd-preview .wwd-scene {
+        width: 100%;
+        bottom: auto;
+        aspect-ratio: 390 / 219;
+        border-radius: 0 0 6% 6% / 0 0 10% 10%;
+    }
     body.login.wwd-animated:not(.interim-login) { padding: 0 22px 18px; }
     .login.wwd-animated .wwd-scene { position: relative; width: calc(100% + 44px); height: clamp(130px, 26svh, 290px); margin: 0 -22px 8px; border-radius: 0 0 22px 22px; }
     .wwd-scene .wwd-motion-toggle { bottom: 10px; left: 10px; }

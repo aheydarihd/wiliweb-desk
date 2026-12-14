@@ -101,23 +101,43 @@ final class Admin {
 			$out['theme'] = $raw['theme'];
 		}
 		foreach ( array( 'phone', 'telegram', 'instagram', 'email' ) as $key ) {
-			$value = is_string( $raw[ $key ] ?? null ) ? trim( $raw[ $key ] ) : '';
+			if ( ! is_string( $raw[ $key ] ?? null ) ) {
+				continue;
+			}
+			$value = trim( $raw[ $key ] );
+			if ( '' === $value ) {
+				$out[ $key ] = '';
+				continue;
+			}
 			if ( 'phone' === $key ) {
-				$value = ltrim( $value, '+' );
+				$value = self::normalize_phone( $value );
 				$valid = preg_match( '/^[1-9][0-9]{6,14}$/D', $value );
+				$error = 'شماره را با کد کشور یا با ۰۹ وارد کنید. شمارهٔ قبلی حفظ شد.';
 			} elseif ( 'email' === $key ) {
 				$valid = is_email( $value );
+				$error = 'نشانی ایمیل کامل نیست. ایمیل قبلی حفظ شد.';
 			} else {
-				$value = ltrim( $value, '@' );
+				$value = preg_replace( '/^@/', '', $value );
 				$valid = preg_match( '/^[a-zA-Z0-9_][a-zA-Z0-9_.]{0,62}$/D', $value );
+				$error = 'شناسه را بدون نشانی سایت وارد کنید. شناسهٔ قبلی حفظ شد.';
 			}
-			if ( '' === $value || $valid ) {
+			if ( $valid ) {
 				$out[ $key ] = $value;
 			} else {
-				add_settings_error( OPTION, 'invalid_' . $key, 'مقدار نامعتبر بود و تنظیم قبلی حفظ شد (' . esc_html( $key ) . ').' );
+				add_settings_error( OPTION, 'invalid_' . $key, $error );
 			}
 		}
 		return $out;
+	}
+
+	private static function normalize_phone( string $value ): string {
+		$digits = preg_split( '//u', '۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩', -1, PREG_SPLIT_NO_EMPTY );
+		$value  = strtr( $value, array_combine( $digits, str_split( '01234567890123456789' ) ) );
+		$value  = preg_replace( '/[\s()-]+/', '', $value );
+		if ( preg_match( '/^09[0-9]{9}$/D', $value ) ) {
+			return '98' . substr( $value, 1 );
+		}
+		return preg_replace( '/^(?:\+|00)/', '', $value );
 	}
 
 	private static function url( string $suffix = '' ): string {
@@ -227,11 +247,15 @@ final class Admin {
 		}
 		$o      = options();
 		$fields = array(
-			'phone'     => 'موبایل و واتساپ با کد کشور',
+			'phone'     => 'موبایل و واتساپ',
 			'email'     => 'ایمیل پشتیبانی',
 			'telegram'  => 'شناسه تلگرام',
 			'instagram' => 'شناسه اینستاگرام',
 		);
+		$errors = array();
+		foreach ( get_settings_errors( OPTION ) as $error ) {
+			$errors[ $error['code'] ] = $error['message'];
+		}
 		require __DIR__ . '/views/settings.php';
 	}
 }

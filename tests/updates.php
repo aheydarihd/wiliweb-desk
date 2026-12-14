@@ -29,4 +29,38 @@ foreach ( [
         throw new \RuntimeException( 'Unexpected package accepted' );
     }
 }
-echo "Release checks passed.\n";
+// Model the WordPress "Check again" action without talking to GitHub.
+function current_user_can( $cap ) {
+    return 'update_plugins' === $cap && $GLOBALS['can_update'];
+}
+function delete_site_transient( $key ) {
+    $GLOBALS['deleted'][] = $key;
+}
+function add_filter( $hook, $handler ) {
+    $GLOBALS['hooks'][ $hook ] = $handler;
+}
+function remove_filter( $hook, $handler ) {
+    if ( ( $GLOBALS['hooks'][ $hook ] ?? null ) === $handler ) {
+        unset( $GLOBALS['hooks'][ $hook ] );
+    }
+}
+$GLOBALS['deleted'] = [];
+$GLOBALS['can_update'] = true;
+Updates::manual_check();
+$_GET['force-check'] = '1';
+$GLOBALS['can_update'] = false;
+Updates::manual_check();
+if ( $GLOBALS['deleted'] || ! empty( $GLOBALS['hooks'] ) ) {
+    throw new \RuntimeException( 'Ordinary or unauthorized check changed the cache' );
+}
+$GLOBALS['can_update'] = true;
+Updates::manual_check();
+if ( [ 'wwd_release_v2' ] !== $GLOBALS['deleted'] ) {
+    throw new \RuntimeException( 'Manual refresh must clear only the release cache' );
+}
+$cached = (object) [ 'last_checked' => time(), 'response' => [ 'other/plugin.php' => 'kept' ] ];
+$read = $GLOBALS['hooks']['site_transient_update_plugins']( $cached );
+if ( isset( $read->last_checked ) || ! isset( $cached->last_checked ) || $cached->response !== $read->response || $GLOBALS['hooks'] ) {
+    throw new \RuntimeException( 'Expected a single fresh read without mutating unrelated data' );
+}
+echo "Release and manual refresh checks passed.\n";

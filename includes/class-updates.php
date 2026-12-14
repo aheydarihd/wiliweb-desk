@@ -4,13 +4,39 @@ namespace Wiliweb\Desk;
 defined( 'ABSPATH' ) || exit;
 
 final class Updates {
-	private const REPO  = 'aheydarihd/wiliweb-desk';
-	private const CACHE = 'wwd_release_v2';
+	private const REPO   = 'aheydarihd/wiliweb-desk';
+	private const CACHE  = 'wwd_release_v2';
+	private const STATUS = 'wwd_release_status';
 
 	public static function register(): void {
 		add_filter( 'update_plugins_github.com', array( self::class, 'check' ), 10, 3 );
 		add_filter( 'plugins_api', array( self::class, 'details' ), 10, 3 );
 		add_action( 'delete_site_transient_update_plugins', array( self::class, 'clear' ) );
+		add_action( 'load-update-core.php', array( self::class, 'manual_check' ), 9 );
+	}
+
+	public static function manual_check(): void {
+		// WordPress links to this read-only check without a nonce.
+		if ( ! isset( $_GET['force-check'] ) || '1' !== $_GET['force-check'] || ! current_user_can( 'update_plugins' ) ) {
+			return;
+		}
+		self::clear();
+		// Core skips checks less than a minute apart. Expire just its next read,
+		// leaving the stored list and other plugins' update data intact.
+		add_filter( 'site_transient_update_plugins', array( self::class, 'expire_check' ) );
+	}
+
+	public static function expire_check( $updates ) {
+		remove_filter( 'site_transient_update_plugins', array( self::class, 'expire_check' ) );
+		if ( is_object( $updates ) ) {
+			$updates = clone $updates;
+			unset( $updates->last_checked );
+		}
+		return $updates;
+	}
+
+	public static function status(): array {
+		return (array) get_site_option( self::STATUS, array() );
 	}
 
 	public static function clear(): void {
@@ -60,6 +86,13 @@ final class Updates {
 		if ( ! is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response ) ) {
 			$result = self::parse( (array) json_decode( wp_remote_retrieve_body( $response ), true ) );
 		}
+		$status       = self::status();
+		$status['ok'] = ! empty( $result );
+		if ( $result ) {
+			$status['success'] = time();
+			$status['version'] = $result['version'];
+		}
+		update_site_option( self::STATUS, $status );
 		set_site_transient( self::CACHE, $result, $result ? 6 * HOUR_IN_SECONDS : 10 * MINUTE_IN_SECONDS );
 		return $result;
 	}

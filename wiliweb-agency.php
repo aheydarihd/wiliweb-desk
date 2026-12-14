@@ -3,7 +3,7 @@
  * Plugin Name: Wiliweb Desk
  * Plugin URI: https://github.com/aheydarihd/wiliweb-desk
  * Description: میز پشتیبانی ویلی‌وب، گزارش مشکل و هشت طرح برای صفحه ورود وردپرس.
- * Version: 2.1.1
+ * Version: 2.1.2
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Wiliweb
@@ -17,7 +17,7 @@ namespace Wiliweb\Desk;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION   = '2.1.1';
+const VERSION   = '2.1.2';
 const FILE_PATH = __FILE__;
 const WEBSITE   = 'https://wiliweb.com/';
 const OPTION    = 'wiliweb_desk_options';

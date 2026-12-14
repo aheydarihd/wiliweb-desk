@@ -3,7 +3,7 @@ Tags: login, branding, dashboard, support, rtl
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,13 @@ WhatsApp links pass the prepared message to WhatsApp when opened. Reports are no
 Technical details are opt-in and available to administrators only.
 
 == Changelog ==
+
+= 2.1.2 =
+* Keep existing contact values on invalid input. Show errors next to the relevant field and accept Persian and Arabic digits and Iranian mobile numbers.
+* Refresh release data on manual WordPress update checks and show the last successful check in settings.
+* Add portrait previews for all eight themes with a separate close control.
+* Improve dark login contrast, scrolling backgrounds, dialog focus and LTR admin spacing.
+* Disable copying and WhatsApp links for empty reports.
 
 = 2.1.1 =
 * Local panorama for the dashboard and plugin details, and a Wiliweb icon for plugin and update lists.

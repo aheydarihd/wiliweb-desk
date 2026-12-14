@@ -29,6 +29,9 @@ $path = $dir . '/wiliweb-agency.zip';
 if ( true !== $zip->open( $path, ZipArchive::CREATE | ZipArchive::OVERWRITE ) ) {
     throw new RuntimeException( 'Cannot open archive' );
 }
+foreach ( [ 'peak', 'paper', 'night', 'vista', 'orbit', 'silk', 'pond', 'prism' ] as $theme ) {
+    $files[] = 'assets/previews/mobile/' . $theme . '.webp';
+}
 foreach ( $files as $file ) {
     $source = $root . '/' . $file;
     if ( ! is_file( $source ) || ! filesize( $source ) || ! $zip->addFile( $source, 'wiliweb-agency/' . $file ) ) {
