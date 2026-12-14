@@ -8,7 +8,6 @@ function defaults(): array {
 		'theme'     => 'peak',
 		'banner'    => 1,
 		'widget'    => 1,
-		'bar'       => 1,
 		'footer'    => 1,
 		'reminder'  => 1,
 		'phone'     => '989382145517',

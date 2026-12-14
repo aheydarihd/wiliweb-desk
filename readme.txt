@@ -3,7 +3,7 @@ Tags: login, branding, dashboard, support, rtl
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,9 @@ WhatsApp links pass the prepared message to WhatsApp when opened. Reports are no
 Technical details are opt-in and available to administrators only.
 
 == Changelog ==
+
+= 2.1.3 =
+* Remove the Wiliweb menu from the WordPress toolbar on both the site and admin screens. The dashboard widget and sidebar menu remain available.
 
 = 2.1.2 =
 * Keep existing contact values on invalid input. Show errors next to the relevant field and accept Persian and Arabic digits and Iranian mobile numbers.

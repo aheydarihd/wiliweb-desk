@@ -8,7 +8,6 @@ final class Admin {
 	private const FLAGS     = array(
 		'banner'   => 'نوار پشتیبانی بالای پیشخوان',
 		'widget'   => 'ابزارک پشتیبانی پیشخوان',
-		'bar'      => 'منوی ویلی‌وب در نوار مدیریت',
 		'footer'   => 'نام ویلی‌وب در پایین مدیریت',
 		'reminder' => 'یادآوری نگهداری در میز پشتیبانی',
 	);
@@ -94,6 +93,7 @@ final class Admin {
 	public static function sanitize( $raw ): array {
 		$raw = is_array( $raw ) ? $raw : array();
 		$out = options();
+		unset( $out['bar'] ); // Retire the pre-2.1.3 toolbar preference on the next save.
 		foreach ( self::FLAGS as $key => $label ) {
 			$out[ $key ] = empty( $raw[ $key ] ) ? 0 : 1;
 		}
@@ -162,38 +162,6 @@ final class Admin {
 		}
 		$items['website'] = array( 'وب‌سایت', 'wiliweb.com', WEBSITE, 'admin-site-alt3' );
 		return $items;
-	}
-
-	public static function toolbar( \WP_Admin_Bar $bar ): void {
-		$bar->add_node(
-			array(
-				'id'    => 'wiliweb-support',
-				'title' => '<img src="' . esc_url( asset( 'images/menu.svg' ) ) . '" width="18" height="18" style="vertical-align:middle;margin-inline-end:5px" alt="">ویلی‌وب',
-				'href'  => self::url(),
-			)
-		);
-		$bar->add_node(
-			array(
-				'id'     => 'wiliweb-report',
-				'parent' => 'wiliweb-support',
-				'title'  => 'گزارش مشکل',
-				'href'   => self::url( '#wwd-report' ),
-			)
-		);
-		foreach ( self::contacts() as $key => $item ) {
-			$bar->add_node(
-				array(
-					'id'     => 'wiliweb-support-' . $key,
-					'parent' => 'wiliweb-support',
-					'title'  => $item[0],
-					'href'   => $item[2],
-					'meta'   => array(
-						'target' => '_blank',
-						'rel'    => 'noopener noreferrer',
-					),
-				)
-			);
-		}
 	}
 
 	private static function logo(): void {

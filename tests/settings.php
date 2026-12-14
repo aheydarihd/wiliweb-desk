@@ -11,7 +11,7 @@ require dirname( __DIR__ ) . '/includes/functions.php';
 require dirname( __DIR__ ) . '/admin/class-admin.php';
 
 function get_option( $name, $fallback ) {
-    return $fallback;
+    return $GLOBALS['stored_options'] ?? $fallback;
 }
 function add_settings_error( $option, $code, $message ) {
     $GLOBALS['field_errors'][] = $code;
@@ -21,6 +21,13 @@ function is_email( $email ) {
 }
 
 $original = defaults();
+// A legacy installation may still have the removed toolbar switch enabled.
+$GLOBALS['stored_options'] = [ 'bar' => 1 ] + $original;
+$saved = Admin::sanitize( $GLOBALS['stored_options'] );
+if ( array_key_exists( 'bar', $original ) || $saved !== $original ) {
+    throw new \RuntimeException( 'Only the legacy toolbar setting should be removed' );
+}
+unset( $GLOBALS['stored_options'] );
 foreach ( [
     [ 'phone', '۰۹۱۲ ۱۲۳ ۴۵۶۷', '989121234567' ],
     [ 'phone', '٠٠٩٨٩١٢١٢٣٤٥٦٧', '989121234567' ],
